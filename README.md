@@ -39,8 +39,8 @@ A task management board built with React. Create tasks, set priorities, and drag
 
 ```bash
 # Clone the repository
-git clone <your-repo-url>
-cd <your-project-folder>
+git clone "https://github.com/AzizurRahaman3870/ReactKanbanBoard.git"
+cd KanbanProject
 
 # Install dependencies
 npm install
