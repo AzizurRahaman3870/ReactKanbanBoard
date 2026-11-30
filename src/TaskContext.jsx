@@ -5,7 +5,10 @@ import { tasks as initialTasks } from "./Tasks";
 const TaskContext = createContext();
 
 const TaskProvider = ({ children }) => {
-	const [taskData, setTaskData] = useState(JSON.parse(localStorage.getItem('task-data')));
+	const [taskData, setTaskData] = useState(JSON.parse(localStorage.getItem('task-data')) ?? function () {
+		localStorage.setItem('task-data', JSON.stringify(initialTasks));
+		return JSON.parse(localStorage.getItem('task-data'));
+	}());
 	const [draggedId, setDraggedId] = useState('');
 
 	const deleteTask = (id) => {
@@ -42,13 +45,6 @@ const TaskProvider = ({ children }) => {
 
 		setTaskData(newTaskData);
 	};
-
-	useEffect(() => {
-		if (!taskData) {
-			localStorage.setItem('task-data', JSON.stringify(initialTasks));
-			setTaskData(JSON.parse(localStorage.getItem('task-data')));
-		}
-	}, []);
 
 	useEffect(() => {
 		localStorage.setItem('task-data', JSON.stringify(taskData));
